@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil privé de l'élève inscrit sur BiblioBac (1ère Bac Maroc).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifiant unique Firebase Auth."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nom complet affiché de l'élève."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Adresse e-mail vérifiée (PII)."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1ere-bac-sciences", "1ere-bac-lettres", "1ere-bac-economie", "1ere-bac-autre"],
+          "description": "Filière 1ère Baccalauréat."
+        },
+        "academy": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Académie régionale d'éducation et de formation (AREF)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["uid", "displayName", "email", "level", "academy", "createdAt", "updatedAt"]
+    },
+    "StudentProgressDoc": {
+      "title": "StudentProgressDoc",
+      "description": "Progression synchronisée d'un élève (chapitres lus, audios, favoris, réglages).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Propriétaire du document."
+        },
+        "readBoite": { "type": "array", "description": "Chapitres lus de La Boîte à Merveilles (max 20)." },
+        "readAntigone": { "type": "array", "description": "Séquences lues d'Antigone (max 20)." },
+        "readDernierJour": { "type": "array", "description": "Modules lus du Dernier Jour (max 20)." },
+        "listenedBoite": { "type": "array", "description": "Audios écoutés de La Boîte à Merveilles (max 25)." },
+        "listenedAntigone": { "type": "array", "description": "Audios écoutés d'Antigone (max 25)." },
+        "listenedDernierJour": { "type": "array", "description": "Audios écoutés du Dernier Jour (max 25)." },
+        "bookmarkedQuotes": { "type": "array", "description": "Citations retenues (max 40)." },
+        "studyDates": { "type": "array", "description": "Dates d'étude ISO YYYY-MM-DD (max 120)." },
+        "bestScoreBoite": { "type": "number", "description": "Meilleur score quiz La Boîte (%)." },
+        "bestScoreAntigone": { "type": "number", "description": "Meilleur score quiz Antigone (%)." },
+        "bestScoreDernierJour": { "type": "number", "description": "Meilleur score quiz Condamné (%)." },
+        "bestScoreMixed": { "type": "number", "description": "Meilleur score quiz mixte (%)." },
+        "studioVoice": {
+          "type": "string",
+          "enum": ["Kore", "Charon", "Zephyr", "Puck"],
+          "description": "Voix studio préférée."
+        },
+        "speechRate": { "type": "number", "description": "Vitesse audio (0.7 à 1.6)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Horodatage serveur." }
+      },
+      "required": [
+        "ownerId",
+        "readBoite",
+        "readAntigone",
+        "readDernierJour",
+        "listenedBoite",
+        "listenedAntigone",
+        "listenedDernierJour",
+        "bookmarkedQuotes",
+        "studyDates",
+        "bestScoreBoite",
+        "bestScoreAntigone",
+        "bestScoreDernierJour",
+        "bestScoreMixed",
+        "studioVoice",
+        "speechRate",
+        "updatedAt"
+      ]
+    },
+    "ExamAttemptDoc": {
+      "title": "ExamAttemptDoc",
+      "description": "Tentative enregistrée d'un examen blanc ou régional chronométré.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "durationUsedMin": { "type": "number" },
+        "durationLimitMin": { "type": "number" },
+        "studyScore": { "type": "number" },
+        "writingScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "strictMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "examId",
+        "durationUsedMin",
+        "durationLimitMin",
+        "studyScore",
+        "writingScore",
+        "totalScore",
+        "strictMode",
+        "createdAt"
+      ]
+    },
+    "QuizAttemptDoc": {
+      "title": "QuizAttemptDoc",
+      "description": "Tentative de quiz QCM enregistrée.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "novelId": {
+          "type": "string",
+          "enum": ["boite-merveilles", "antigone", "dernier-jour", "mixed"]
+        },
+        "category": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "novelId", "category", "score", "total", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil privé de l'élève (PII strictement isolée au propriétaire)."
+    },
+    "/users/{userId}/progress/{docId}": {
+      "schema": { "$ref": "#/entities/StudentProgressDoc" },
+      "description": "Document unique 'summary' de progression de l'élève."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttemptDoc" },
+      "description": "Historique des examens blancs et régionaux effectués."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptDoc" },
+      "description": "Historique des séries de quiz terminées."
+    }
+  }
+}

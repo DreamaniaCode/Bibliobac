@@ -1,0 +1,6 @@
+{
+  "name": "BiblioBac — Romans Français 1ère Bac Maroc",
+  "description": "Compagnon de révision hors ligne pour l'Examen Régional de français de la 1ère année Baccalauréat au Maroc : La Boîte à Merveilles, Antigone et Le Dernier Jour d'un Condamné.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
