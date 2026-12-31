@@ -402,6 +402,10 @@ export default function App() {
 
             {/* Right: 1–2 concise contextual actions */}
             <div className="flex items-center gap-2 shrink-0">
+              <div className="lg:hidden">
+                <PWAInstallButton variant="topbar" />
+              </div>
+
               <button
                 type="button"
                 onClick={() => openGlossary(null)}

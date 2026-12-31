@@ -25,6 +25,7 @@ export default defineConfig(() => {
           lang: 'fr',
           start_url: '/',
           scope: '/',
+          prefer_related_applications: false,
           categories: ['education', 'books'],
           icons: [
             {
